@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Finanzen</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="tor" id="tor">
+ <h1>Finanzen</h1>
+ <section id="tor-neu" hidden>
+  <p>Dieses Gerät ist noch nicht verbunden. Füg einmal deinen GitHub-Schlüssel ein und wähl ein Passwort. Danach genügt das Passwort.</p>
+  <form id="form-neu">
+   <label>Privates Daten-Repo<input id="repo" value="tline09/finanzen-daten" autocapitalize="off" spellcheck="false" autocomplete="off" required></label>
+   <label>GitHub-Schlüssel<input id="schluessel" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+   <label>Neues Passwort, mindestens 10 Zeichen<input id="pw-neu" type="password" autocomplete="new-password" minlength="10" required></label>
+   <label>Passwort wiederholen<input id="pw-neu2" type="password" autocomplete="new-password" minlength="10" required></label>
+   <button type="submit">Gerät verbinden</button>
+   <p class="meldung" role="alert" id="meldung-neu"></p>
+  </form>
+ </section>
+ <section id="tor-auf" hidden>
+  <p>Gib dein Passwort ein.</p>
+  <form id="form-auf">
+   <label>Passwort<input id="pw" type="password" autocomplete="current-password" required></label>
+   <button type="submit">Öffnen</button>
+   <p class="meldung" role="alert" id="meldung-auf"></p>
+   <button type="button" class="leise" id="vergessen">Gerät neu verbinden</button>
+  </form>
+ </section>
+</main>
+<div id="dash-root" hidden>
+<div class="fx">
+ <header class="fx-top">
+  <div>
+   <h1 class="fx-h1" id="titel">Meine Einzelfirma auf einen Blick</h1>
+   <p class="fx-lead" id="lead-offen">Auf dem Konto liegen <b>CHF <span data-draw="saldo">—</span></b>. In 90 Tagen sind es voraussichtlich <b>CHF <span data-draw="in90">—</span></b>.</p>
+   <p class="fx-lead" id="lead-ohne" hidden>Auf dem Konto liegen <b>CHF <span data-draw="saldo">—</span></b>. Alle Rechnungen sind bezahlt. In 90 Tagen sind es voraussichtlich <b>CHF <span data-draw="in90">—</span></b>.</p>
+   <p class="fx-s" style="margin:6px 0 0">Zahlen aus Agency Atelier vom <span id="stand">—</span></p>
+  </div>
+  <div class="fx-filter">
+   <label class="fx-s">Jahr<select class="dash-select" data-draw="jahr"></select></label>
+   <label class="fx-s">Bereich<select class="dash-select" id="f-ber"><option value="">Alle Bereiche</option><option>Teams-Schulung und Workshop</option><option>Fotografie</option><option>Allgemein</option></select></label>
+   <button class="fx-mv" type="button" id="neu-laden" style="align-self:end">Neu laden</button>
+   <button class="fx-mv" type="button" id="an-auf" aria-expanded="false" aria-controls="ansicht" style="align-self:end">Ansicht anpassen</button>
+   <button class="fx-mv" type="button" id="sperren" style="align-self:end">Sperren</button>
+  </div>
+ </header>
+ <p class="fx-err" id="unsaved" role="status" hidden>Das wurde nicht gespeichert. Bitte versuche es nochmals.</p>
+ <section class="fx-card" id="ansicht" hidden>
+  <div class="fx-top" style="align-items:center"><div><h2 class="fx-h2">Ansicht anpassen</h2><p class="fx-sub" style="margin:0">Änderungen siehst du sofort. Sie werden für dich gespeichert.</p></div><div><button class="fx-btn" type="button" id="an-zu">Fertig</button></div></div>
+  <div class="fx-an">
+   <div>
+    <p class="fx-lab">Farbe</p><div class="fx-sws"><button type="button" class="fx-sw" data-farbe="#f07d1a" style="background-color:#f07d1a" aria-label="Orange" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#2f7de1" style="background-color:#2f7de1" aria-label="Blau" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#2f9e6b" style="background-color:#2f9e6b" aria-label="Grün" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#8a63d2" style="background-color:#8a63d2" aria-label="Violett" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#d9487d" style="background-color:#d9487d" aria-label="Pink" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#c9a227" style="background-color:#c9a227" aria-label="Gold" aria-pressed="false"></button><label class="fx-s fx-eig">Eigene<input type="color" id="an-farbe" value="#f07d1a"></label></div>
+    <div class="fx-form" style="margin-top:14px">
+     <label class="fx-s">Kontostand-Karte<select class="dash-select" data-an="hero"><option value="dunkel">Schwarz</option><option value="farbe">In deiner Farbe</option><option value="hell">Hell</option></select></label>
+     <label class="fx-s">Hintergrund<select class="dash-select" data-an="grund"><option value="auto">Wie das Gerät</option><option value="weiss">Weiss</option><option value="heiss">Heiss (Farbverlauf)</option></select></label>
+     <label class="fx-s">Abstände<select class="dash-select" data-an="dichte"><option value="kompakt">Kompakt</option><option value="normal" selected>Normal</option><option value="luftig">Luftig</option></select></label>
+     <label class="fx-s">Ecken<select class="dash-select" data-an="ecken"><option value="eckig">Eckig</option><option value="normal" selected>Normal</option><option value="rund">Rund</option></select></label>
+    </div>
+    <p class="fx-lab" style="margin-top:18px">Vorlagen</p>
+    <div class="fx-sws"><button type="button" class="fx-mv" data-vorlage="alles">Alles</button><button type="button" class="fx-mv" data-vorlage="ueberblick">Überblick</button><button type="button" class="fx-mv" data-vorlage="buchhaltung">Buchhaltung</button><button type="button" class="fx-mv" data-vorlage="planung">Planung</button></div>
+    <button type="button" class="fx-x" id="an-reset" style="margin:14px 0 0 -8px">Alles auf Standard zurücksetzen</button>
+   </div>
+   <div><p class="fx-lab">Karten: anzeigen, Breite, Reihenfolge</p><div class="fx-rows">
+    <div class="fx-row" data-k="kontostand"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Kontostand</span></label><select class="dash-select" data-breite aria-label="Breite: Kontostand"><option value="4" selected>1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Kontostand nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Kontostand nach unten">↓</button></div>
+    <div class="fx-row" data-k="verlauf-karte"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Kontoverlauf</span></label><select class="dash-select" data-breite aria-label="Breite: Kontoverlauf"><option value="4">1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8" selected>2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Kontoverlauf nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Kontoverlauf nach unten">↓</button></div>
+    <div class="fx-row" data-k="kpis"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Kennzahlen</span></label><select class="dash-select" data-breite aria-label="Breite: Kennzahlen"><option value="4">1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8">2/3</option><option value="12" selected>Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Kennzahlen nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Kennzahlen nach unten">↓</button></div>
+    <div class="fx-row" data-k="monate-karte"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Einnahmen und Ausgaben pro Monat</span></label><select class="dash-select" data-breite aria-label="Breite: Einnahmen und Ausgaben pro Monat"><option value="4">1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7" selected>7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Einnahmen und Ausgaben pro Monat nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Einnahmen und Ausgaben pro Monat nach unten">↓</button></div>
+    <div class="fx-row" data-k="bereiche-karte"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Verdienst und Ausgaben</span></label><select class="dash-select" data-breite aria-label="Breite: Verdienst und Ausgaben"><option value="4">1/3</option><option value="5" selected>5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Verdienst und Ausgaben nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Verdienst und Ausgaben nach unten">↓</button></div>
+    <div class="fx-row" data-k="offen-karte"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Rechnungen und Offerten</span></label><select class="dash-select" data-breite aria-label="Breite: Rechnungen und Offerten"><option value="4">1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7" selected>7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Rechnungen und Offerten nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Rechnungen und Offerten nach unten">↓</button></div>
+    <div class="fx-row" data-k="erfassen"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Buchung erfassen</span></label><select class="dash-select" data-breite aria-label="Breite: Buchung erfassen"><option value="4">1/3</option><option value="5" selected>5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Buchung erfassen nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Buchung erfassen nach unten">↓</button></div>
+    <div class="fx-row" data-k="stundenlohn"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Stundenlohn</span></label><select class="dash-select" data-breite aria-label="Breite: Stundenlohn"><option value="4">1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7" selected>7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Stundenlohn nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Stundenlohn nach unten">↓</button></div>
+    <div class="fx-row" data-k="ziel"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Jahresziel</span></label><select class="dash-select" data-breite aria-label="Breite: Jahresziel"><option value="4">1/3</option><option value="5" selected>5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Jahresziel nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Jahresziel nach unten">↓</button></div>
+    <div class="fx-row" data-k="planer"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Jahresplaner</span></label><select class="dash-select" data-breite aria-label="Breite: Jahresplaner"><option value="4">1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8">2/3</option><option value="12" selected>Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Jahresplaner nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Jahresplaner nach unten">↓</button></div>
+    <div class="fx-row" data-k="abschluss"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Jahresabschluss und Export</span></label><select class="dash-select" data-breite aria-label="Breite: Jahresabschluss und Export"><option value="4">1/3</option><option value="5" selected>5/12</option><option value="6">1/2</option><option value="7">7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Jahresabschluss und Export nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Jahresabschluss und Export nach unten">↓</button></div>
+    <div class="fx-row" data-k="buchungen-karte"><label class="fx-chk"><input type="checkbox" data-sicht checked><span>Alle Buchungen</span></label><select class="dash-select" data-breite aria-label="Breite: Alle Buchungen"><option value="4">1/3</option><option value="5">5/12</option><option value="6">1/2</option><option value="7" selected>7/12</option><option value="8">2/3</option><option value="12">Ganze Breite</option></select><button type="button" class="fx-mv" data-hoch aria-label="Alle Buchungen nach oben">↑</button><button type="button" class="fx-mv" data-runter aria-label="Alle Buchungen nach unten">↓</button></div>
+   </div></div>
+  </div>
+ </section>
+
+ <div class="fx-grid">
+  <section class="fx-card fx-hero c4" id="kontostand">
+   <div><div class="fx-s">Kontostand heute</div>
+   <div class="fx-big"><small>CHF</small><span data-draw="saldo">—</span></div></div>
+   <div class="fx-herofoot"><div><div class="fx-s">Offene Rechnungen</div><b>CHF <span data-draw="offen">—</span></b></div>
+   <div><div class="fx-s">Stand in 90 Tagen</div><b>CHF <span data-draw="in90">—</span></b></div>
+   <div><div class="fx-s">Tiefster Stand bis dann</div><b>CHF <span data-draw="tief">—</span></b></div></div>
+  </section>
+  <section class="fx-card c8" id="verlauf-karte">
+   <h2 class="fx-h2">Kontoverlauf</h2>
+   <p class="fx-sub">Ganzes Konto in CHF. Gestrichelt: die nächsten 90 Tage mit offenen Rechnungen, geplanten Buchungen und Fixkosten.</p>
+   <p class="fx-sub" id="ohne-fix" hidden>Noch ohne Fixkosten: Übernimm unten den Jahresplan als Ziel.</p>
+   <div class="fx-chart" data-draw="verlauf"></div>
+  </section>
+ <div class="fx-kpis c12 fx-k" id="kpis">
+  <section class="fx-card fx-kpi" id="k-ein"><div class="fx-s">Einnahmen</div><div class="v" data-draw="einnahmen">—</div><div class="fx-s">bezahlt, ohne Privateinlagen</div></section>
+  <section class="fx-card fx-kpi" id="k-aus"><div class="fx-s">Ausgaben</div><div class="v" data-draw="ausgaben">—</div><div class="fx-s">alle Kategorien</div></section>
+  <section class="fx-card fx-kpi" id="k-erg"><div class="fx-s">Ergebnis</div><div class="v" data-draw="ergebnis">—</div><div class="fx-s">Einnahmen minus Ausgaben</div></section>
+  <section class="fx-card fx-kpi" id="k-priv"><div class="fx-s">Privat eingelegt</div><div class="v" data-draw="privat">—</div><div class="fx-s">Einlagen minus Bezüge</div></section>
+  <section class="fx-card fx-kpi" id="k-res"><div class="fx-s">Zur Seite legen</div><div class="v" data-draw="ruecklage">—</div><div class="fx-s"><span data-draw="p_res">—</span> % vom bezahlten Gewinn</div></section>
+ </div>
+
+  <section class="fx-card c7" id="monate-karte">
+   <h2 class="fx-h2">Einnahmen und Ausgaben pro Monat</h2>
+   <p class="fx-leg"><span><i style="background-color:var(--o)"></i>Einnahmen</span><span><i style="background-color:var(--color-fg)"></i>Ausgaben</span><span><i style="background-color:var(--cds-chart-muted)"></i>Privat</span></p>
+   <div class="fx-chart" data-draw="monate"></div>
+  </section>
+  <section class="fx-card c5" id="bereiche-karte">
+   <h2 class="fx-h2">Womit verdiene ich Geld?</h2>
+   <p class="fx-leg"><span><i style="background-color:var(--o)"></i>Bezahlt</span><span><i style="background-color:color-mix(in srgb,var(--o) 50%,var(--color-panel))"></i>Offen</span><span><i style="background-color:var(--cds-chart-muted)"></i>Offeriert</span></p>
+   <div class="fx-chart lo" data-draw="bereiche"></div>
+   <h2 class="fx-h2" style="margin-top:18px">Wofür gebe ich Geld aus?</h2>
+   <p class="fx-sub">CHF pro Kategorie</p>
+   <div class="fx-chart" style="min-height:40px" data-draw="kategorien"></div>
+  </section>
+
+  <section class="fx-card c7" id="offen-karte">
+   <h2 class="fx-h2">Offene Rechnungen</h2>
+   <p class="fx-sub">«Bezahlt» bucht den Betrag heute als Einnahme.</p>
+   <div class="fx-scroll"><table class="fx-t"><thead><tr><th>Auftrag</th><th>Fällig</th><th class="n">Tage</th><th class="n">CHF</th><th></th></tr></thead><tbody data-draw="offene"></tbody></table></div>
+   <h2 class="fx-h2" style="margin-top:20px">Offerten</h2>
+   <p class="fx-sub">Alle echten Offerten aus Agency Atelier</p>
+   <div class="fx-scroll"><table class="fx-t"><thead><tr><th>Auftrag</th><th>Gültig bis</th><th>Status</th><th class="n">CHF</th></tr></thead><tbody data-draw="offerten"></tbody></table></div>
+  </section>
+  <section class="fx-card c5" id="erfassen">
+   <h2 class="fx-h2">Buchung erfassen</h2>
+   <p class="fx-sub">Alle Grafiken rechnen sofort mit. Nur du siehst diese Einträge. In Agency Atelier ändert sich nichts. Privat bezahlte Geschäftskosten erfasst du doppelt: als Ausgabe und als Privateinlage. Deine Einkommenssteuer ist ein Privatbezug.</p>
+   <form class="fx-form" id="fx-form">
+    <label class="fx-s">Art<select class="dash-select" id="n-art"><option>Ausgabe</option><option>Einnahme</option><option>Privateinlage</option><option>Privatbezug</option></select></label>
+    <label class="fx-s">Datum<input class="fx-in" type="date" id="n-datum" required min="2020-01-01" max="2099-12-31"></label>
+    <label class="fx-s">Betrag in CHF<input class="fx-in" type="number" inputmode="decimal" id="n-betrag" min="0.01" step="0.01" required></label>
+    <label class="fx-s">Bereich<select class="dash-select" id="n-bereich"><option>Allgemein</option><option>Teams-Schulung und Workshop</option><option>Fotografie</option></select></label>
+    <label class="fx-s w">Kategorie<select class="dash-select" id="n-kat"><option>Software-Abos</option><option>Honorar</option><option>Material</option><option>Reisekosten</option><option>Marketing</option><option>Weiterbildung</option><option>Versicherungen</option><option>Bankgebühren</option><option>Telekommunikation</option><option>Treuhand</option><option>Büromaterial</option><option>Verpflegung</option><option>Provisionen</option><option>AHV-Beiträge</option><option>Sonstiges</option></select></label>
+    <label class="fx-s w">Beschreibung (ohne Kundennamen)<input class="fx-in" type="text" id="n-text" maxlength="80" required></label>
+    <div class="w"><button class="fx-btn" type="submit">Buchung speichern</button></div>
+   </form>
+  </section>
+
+  <section class="fx-card c7" id="stundenlohn">
+   <h2 class="fx-h2">Was verdiene ich pro Stunde?</h2>
+   <p class="fx-sub">Betrag minus direkte Kosten, geteilt durch alle Stunden samt Nacharbeit und Reise. Dein Ziel in der Fotografie: CHF <span data-draw="zielsatz">—</span>.</p>
+   <div class="fx-scroll"><table class="fx-t"><thead><tr><th>Auftrag</th><th class="n">CHF</th><th class="n">Kosten</th><th class="n">Stunden</th><th class="n">CHF pro Stunde</th></tr></thead><tbody data-draw="auftraege"></tbody></table></div>
+   <form class="fx-form" id="fx-aufwand" style="margin-top:16px">
+    <label class="fx-s w">Auftrag<select class="dash-select" id="a-id" data-draw="auftragwahl" required></select></label>
+    <label class="fx-s">Stunden total<input class="fx-in" type="number" id="a-std" min="0.25" step="0.25" required></label>
+    <label class="fx-s">Direkte Kosten in CHF<input class="fx-in" type="number" id="a-kost" min="0" step="0.01" value="0" required></label>
+    <div class="w"><button class="fx-btn" type="submit">Aufwand speichern</button></div>
+   </form>
+  </section>
+  <section class="fx-card c5" id="ziel">
+   <h2 class="fx-h2">Jahresziel <span data-draw="zieljahr">—</span></h2>
+   <p class="fx-sub">Bezahlte Beträge im Vergleich zu deinem Plan, in CHF</p>
+   <div data-draw="ziel"></div>
+   <p class="fx-sub" id="ziel-leer" hidden style="margin-top:12px">Noch kein Ziel gesetzt. Stell den Jahresplaner ein und drück dort «Als Jahresziel übernehmen».</p>
+  </section>
+
+  <section class="fx-card c12" id="planer">
+   <h2 class="fx-h2">Jahresplaner: Was wäre, wenn?</h2>
+   <p class="fx-sub">Schieb die Regler. Gerechnet wird mit deinen Preisen aus Agency Atelier. Mengen, Kosten und Stunden sind Beispielwerte.</p>
+   <div class="fx-plan">
+    <div>
+     <label class="fx-sl"><span><span>Grundpakete Teams</span><b data-draw="p_gp">—</b></span><input type="range" data-p="p_gp" min="0" max="20" step="1" value="2"></label>
+     <label class="fx-sl"><span><span>Schulungen Grundlagen</span><b data-draw="p_s1">—</b></span><input type="range" data-p="p_s1" min="0" max="30" step="1" value="2"></label>
+     <label class="fx-sl"><span><span>Workshops, 1 Halbtag</span><b data-draw="p_ws">—</b></span><input type="range" data-p="p_ws" min="0" max="20" step="1" value="0"></label>
+     <label class="fx-sl"><span><span>Hochzeiten, 6 Stunden</span><b data-draw="p_hz">—</b></span><input type="range" data-p="p_hz" min="0" max="20" step="1" value="2"></label>
+     <label class="fx-sl"><span><span>Shootings, Paar</span><b data-draw="p_sh">—</b></span><input type="range" data-p="p_sh" min="0" max="40" step="1" value="4"></label>
+     <label class="fx-sl"><span><span>Fixkosten pro Monat, CHF</span><b data-draw="p_fix">—</b></span><input type="range" data-p="p_fix" min="0" max="1000" step="10" value="50"></label>
+     <label class="fx-sl"><span><span>Material, Reise und Provision, % vom Umsatz</span><b data-draw="p_var">—</b></span><input type="range" data-p="p_var" min="0" max="50" step="1" value="10"></label>
+     <label class="fx-sl"><span><span>Stunden pro Schulung oder Workshop</span><b data-draw="p_ht">—</b></span><input type="range" data-p="p_ht" min="1" max="60" step="1" value="20"></label>
+     <label class="fx-sl"><span><span>Stunden pro Fotoauftrag</span><b data-draw="p_hf">—</b></span><input type="range" data-p="p_hf" min="1" max="40" step="1" value="10"></label>
+     <label class="fx-sl"><span><span>Rücklage für AHV und Steuern, %</span><b data-draw="p_res">—</b></span><input type="range" data-p="p_res" min="0" max="50" step="1" value="25"></label>
+    </div>
+    <div>
+     <dl class="fx-res">
+      <div><dt>Umsatz Teams-Schulung und Workshop</dt><dd data-draw="pl_teams">—</dd></div>
+      <div><dt>Umsatz Fotografie</dt><dd data-draw="pl_foto">—</dd></div>
+      <div><dt>Fixkosten im Jahr</dt><dd data-draw="pl_fix">—</dd></div>
+      <div><dt>Material, Reise und Provision</dt><dd data-draw="pl_var">—</dd></div>
+      <div><dt>Rücklage für AHV und Steuern</dt><dd data-draw="pl_res">—</dd></div>
+      <div class="sum"><dt>Bleibt dir</dt><dd>CHF <span data-draw="pl_bleibt">—</span></dd></div>
+      <div><dt>Arbeitsstunden im Jahr</dt><dd data-draw="pl_std">—</dd></div>
+      <div><dt>Gewinn pro Stunde, vor Rücklage</dt><dd data-draw="pl_satz">—</dd></div>
+     </dl>
+     <div class="fx-m"><p><span>Gewinn im Plan</span><b data-draw="pl_gewinn">—</b></p><div class="fx-bar" data-draw="bar_ahv"></div>
+      <p class="fx-s" id="ahv-drunter" hidden>Bis CHF 2’500 Gewinn im Jahr zahlst du im Nebenerwerb nur auf Wunsch AHV-Beiträge.</p>
+      <p class="fx-s" id="ahv-drueber" hidden>Über CHF 2’500 Gewinn im Jahr: AHV-Beiträge sind im Nebenerwerb fällig.</p></div>
+     <div class="fx-m"><p><span>Umsatz im Plan</span><b data-draw="pl_umsatz">—</b></p><div class="fx-bar" data-draw="bar_mwst"></div>
+      <p class="fx-s" id="mwst-drunter" hidden>Unter CHF 100’000 Umsatz im Jahr bist du in der Regel nicht MWST-pflichtig.</p>
+      <p class="fx-s" id="mwst-drueber" hidden>Ab CHF 100’000 Umsatz im Jahr wirst du in der Regel MWST-pflichtig.</p></div>
+    </div>
+   </div>
+   <h2 class="fx-h2" style="margin-top:22px">Ab wann bin ich im Plus?</h2>
+   <p class="fx-sub">So viele Aufträge einer Art decken allein die Fixkosten im Jahr. Deine Arbeitszeit ist nicht eingerechnet.</p>
+   <div class="fx-scroll"><table class="fx-t"><thead><tr><th>Angebot</th><th class="n">Preis</th><th class="n">Bleibt pro Auftrag</th><th class="n">Nötige Aufträge</th></tr></thead><tbody data-draw="schwelle"></tbody></table></div>
+   <form id="fx-ziel" style="margin-top:18px;display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+    <label class="fx-s">Zieljahr<select class="dash-select" id="z-jahr"><option>2027</option><option>2026</option><option>2028</option><option>2029</option></select></label>
+    <button class="fx-btn" type="submit">Als Jahresziel übernehmen</button>
+   </form>
+  </section>
+
+  <section class="fx-card c5" id="abschluss">
+   <h2 class="fx-h2">Jahresabschluss <span data-draw="abjahr">—</span></h2>
+   <p class="fx-sub">Entwurf für die Treuhandperson, nach Zahlungseingang gerechnet. Offene Rechnungen stehen separat. Wähl das Jahr oben.</p>
+   <p class="fx-sub" id="ab-prov" hidden><b>Provisorisch:</b> Das Jahr läuft noch. Bis zum 31. Dezember können Buchungen dazukommen.</p>
+   <div class="fx-scroll"><table class="fx-t"><thead><tr><th>Position</th><th class="n">CHF</th></tr></thead><tbody data-draw="abschluss"></tbody></table></div>
+   <button class="fx-btn" type="button" id="export" style="margin-top:16px">Jahr für AHV und Steuern exportieren</button>
+   <p class="fx-sub" style="margin:8px 0 0">CSV für Excel: Zusammenfassung, alle Buchungen und offene Rechnungen des Jahres. Belege und Kontoauszug legst du separat bei.</p>
+   <p class="fx-s" id="export-ok" role="status" hidden>Export gespeichert.</p>
+   <p class="fx-s" id="export-nein" role="status" hidden style="color:var(--color-bad)">Der Export wurde nicht gespeichert.</p>
+  </section>
+  <section class="fx-card c7" id="buchungen-karte">
+   <h2 class="fx-h2">Alle Buchungen</h2>
+   <p class="fx-sub">Neueste zuerst, gemäss Filter oben. Ein Datum in der Zukunft gilt als geplant.</p>
+   <div class="fx-scroll"><table class="fx-t"><thead><tr><th>Datum</th><th>Beschreibung</th><th>Kategorie</th><th>Bereich</th><th class="n">CHF</th><th></th></tr></thead><tbody data-draw="buchungen"></tbody></table></div>
+  </section>
+ </div>
+</div>
+</div>
+<script src="d3.min.js"></script>
+<script src="speicher.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
