@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Finanzen</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="tor" id="tor">
@@ -57,14 +57,20 @@
   <div class="fx-top" style="align-items:center"><div><h2 class="fx-h2">Ansicht anpassen</h2><p class="fx-sub" style="margin:0">Änderungen siehst du sofort. Sie werden für dich gespeichert.</p></div><div><button class="fx-btn" type="button" id="an-zu">Fertig</button></div></div>
   <div class="fx-an">
    <div>
-    <p class="fx-lab">Farbe</p><div class="fx-sws"><button type="button" class="fx-sw" data-farbe="#f07d1a" style="background-color:#f07d1a" aria-label="Orange" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#2f7de1" style="background-color:#2f7de1" aria-label="Blau" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#2f9e6b" style="background-color:#2f9e6b" aria-label="Grün" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#8a63d2" style="background-color:#8a63d2" aria-label="Violett" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#d9487d" style="background-color:#d9487d" aria-label="Pink" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#c9a227" style="background-color:#c9a227" aria-label="Gold" aria-pressed="false"></button><label class="fx-s fx-eig">Eigene<input type="color" id="an-farbe" value="#f07d1a"></label></div>
-    <div class="fx-form" style="margin-top:14px">
-     <label class="fx-s">Kontostand-Karte<select class="dash-select" data-an="hero"><option value="dunkel">Schwarz</option><option value="farbe">In deiner Farbe</option><option value="hell">Hell</option></select></label>
-     <label class="fx-s">Hintergrund<select class="dash-select" data-an="grund"><option value="auto">Wie das Gerät</option><option value="weiss">Weiss</option><option value="heiss">Heiss (Farbverlauf)</option></select></label>
-     <label class="fx-s">Abstände<select class="dash-select" data-an="dichte"><option value="kompakt">Kompakt</option><option value="normal" selected>Normal</option><option value="luftig">Luftig</option></select></label>
-     <label class="fx-s">Ecken<select class="dash-select" data-an="ecken"><option value="eckig">Eckig</option><option value="normal" selected>Normal</option><option value="rund">Rund</option></select></label>
+    <p class="fx-lab">Fertige Designs</p><div class="fx-sws"><button type="button" class="fx-mv" data-thema="collab">collabatwork</button><button type="button" class="fx-mv" data-thema="ruhig">Ruhiges Grau</button><button type="button" class="fx-mv" data-thema="dunkel">Dunkel</button><button type="button" class="fx-mv" data-thema="natur">Natur</button><button type="button" class="fx-mv" data-thema="nacht">Nachtblau</button><button type="button" class="fx-mv" data-thema="heiss">Heiss</button></div>
+    <p class="fx-lab" style="margin-top:18px">Hintergrund</p><div class="fx-sws"><button type="button" class="fx-gr" data-grund="auto" aria-pressed="false"><i style="background:linear-gradient(135deg,#fff 50%,#1b1a18 50%)"></i>Wie das Gerät</button><button type="button" class="fx-gr" data-grund="weiss" aria-pressed="false"><i style="background:#ffffff"></i>Weiss</button><button type="button" class="fx-gr" data-grund="hellgrau" aria-pressed="false"><i style="background:#eceded"></i>Hellgrau</button><button type="button" class="fx-gr" data-grund="grau" aria-pressed="false"><i style="background:#c9cbcd"></i>Grau</button><button type="button" class="fx-gr" data-grund="dunkelgrau" aria-pressed="false"><i style="background:#4a4d50"></i>Dunkelgrau</button><button type="button" class="fx-gr" data-grund="anthrazit" aria-pressed="false"><i style="background:#26282b"></i>Anthrazit</button><button type="button" class="fx-gr" data-grund="schwarz" aria-pressed="false"><i style="background:#0c0c0d"></i>Schwarz</button><button type="button" class="fx-gr" data-grund="sand" aria-pressed="false"><i style="background:#efe6d8"></i>Sand</button><button type="button" class="fx-gr" data-grund="salbei" aria-pressed="false"><i style="background:#dbe5da"></i>Salbei</button><button type="button" class="fx-gr" data-grund="himmel" aria-pressed="false"><i style="background:#dbe7f3"></i>Hellblau</button><button type="button" class="fx-gr" data-grund="nacht" aria-pressed="false"><i style="background:#14203a"></i>Nachtblau</button><button type="button" class="fx-gr" data-grund="heiss" aria-pressed="false"><i style="background:linear-gradient(150deg,#ffc857,#ff6a3d)"></i>Heiss</button><label class="fx-s fx-eig">Eigener<input type="color" id="an-grund" value="#c9cbcd"></label></div>
+    <p class="fx-lab" style="margin-top:18px">Hauptfarbe</p><div class="fx-sws"><button type="button" class="fx-sw" data-farbe="#f07d1a" style="background-color:#f07d1a" aria-label="Orange" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#2f7de1" style="background-color:#2f7de1" aria-label="Blau" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#2f9e6b" style="background-color:#2f9e6b" aria-label="Grün" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#8a63d2" style="background-color:#8a63d2" aria-label="Violett" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#d9487d" style="background-color:#d9487d" aria-label="Pink" aria-pressed="false"></button><button type="button" class="fx-sw" data-farbe="#c9a227" style="background-color:#c9a227" aria-label="Gold" aria-pressed="false"></button><label class="fx-s fx-eig">Eigene<input type="color" id="an-farbe" value="#f07d1a"></label></div>
+    <p class="fx-lab" style="margin-top:18px">Feinheiten</p>
+    <div class="fx-form">
+     <label class="fx-s">Kontostand-Karte<select class="dash-select" data-an="hero"><option value="dunkel">Schwarz</option><option value="grau">Grau</option><option value="farbe">In deiner Farbe</option><option value="verlauf">Farbverlauf</option><option value="hell">Wie die anderen Karten</option></select></label>
+     <label class="fx-s">Karten<select class="dash-select" data-an="karten"><option value="rahmen">Mit Rahmen</option><option value="schatten">Mit Schatten</option><option value="flach">Ohne Rahmen</option></select></label>
+     <label class="fx-s">Farbe der Ausgaben<select class="dash-select" data-an="ausgaben"><option value="neutral">Schwarz oder Weiss</option><option value="grau">Grau</option><option value="rot">Rot</option><option value="blau">Blau</option></select></label>
+     <label class="fx-s">Schrift<select class="dash-select" data-an="schrift"><option value="system">Standard</option><option value="ubuntu">Ubuntu</option><option value="serif">Klassisch (Serifen)</option><option value="mono">Schreibmaschine</option></select></label>
+     <label class="fx-s">Schriftgrösse<select class="dash-select" data-an="groesse"><option value="klein">Klein</option><option value="normal">Normal</option><option value="gross">Gross</option></select></label>
+     <label class="fx-s">Abstände<select class="dash-select" data-an="dichte"><option value="kompakt">Kompakt</option><option value="normal">Normal</option><option value="luftig">Luftig</option></select></label>
+     <label class="fx-s">Ecken<select class="dash-select" data-an="ecken"><option value="eckig">Eckig</option><option value="normal">Normal</option><option value="rund">Rund</option></select></label>
     </div>
-    <p class="fx-lab" style="margin-top:18px">Vorlagen</p>
+    <p class="fx-lab" style="margin-top:18px">Welche Karten sehen?</p>
     <div class="fx-sws"><button type="button" class="fx-mv" data-vorlage="alles">Alles</button><button type="button" class="fx-mv" data-vorlage="ueberblick">Überblick</button><button type="button" class="fx-mv" data-vorlage="buchhaltung">Buchhaltung</button><button type="button" class="fx-mv" data-vorlage="planung">Planung</button></div>
     <button type="button" class="fx-x" id="an-reset" style="margin:14px 0 0 -8px">Alles auf Standard zurücksetzen</button>
    </div>
@@ -109,7 +115,7 @@
 
   <section class="fx-card c7" id="monate-karte">
    <h2 class="fx-h2">Einnahmen und Ausgaben pro Monat</h2>
-   <p class="fx-leg"><span><i style="background-color:var(--o)"></i>Einnahmen</span><span><i style="background-color:var(--color-fg)"></i>Ausgaben</span><span><i style="background-color:var(--cds-chart-muted)"></i>Privat</span></p>
+   <p class="fx-leg"><span><i style="background-color:var(--o)"></i>Einnahmen</span><span><i style="background-color:var(--aus)"></i>Ausgaben</span><span><i style="background-color:var(--cds-chart-muted)"></i>Privat</span></p>
    <div class="fx-chart" data-draw="monate"></div>
   </section>
   <section class="fx-card c5" id="bereiche-karte">
@@ -224,7 +230,7 @@
 </div>
 </div>
 <script src="d3.min.js"></script>
-<script src="speicher.js"></script>
-<script src="app.js"></script>
+<script src="speicher.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

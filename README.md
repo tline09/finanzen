@@ -17,3 +17,4 @@ Die Daten liegen in einem separaten, privaten Repo:
 Der Token bleibt auf dem Gerät und wird mit dem Passwort verschlüsselt. Nach 30 Minuten ohne Eingabe sperrt sich das Dashboard. Gerät verloren: Token auf GitHub löschen.
 
 Diagramme: [D3](https://d3js.org), Lizenz in `d3-LICENSE.txt`.
+Schrift: Ubuntu, Lizenz in `ubuntu-LICENSE.txt`.

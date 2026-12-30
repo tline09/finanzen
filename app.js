@@ -177,18 +177,31 @@ document.querySelectorAll('#fx-ziel').forEach((f) => f.addEventListener('submit'
 
 /* Ansicht */
 const KARTEN = {"kontostand": 4, "verlauf-karte": 8, "kpis": 12, "monate-karte": 7, "bereiche-karte": 5, "offen-karte": 7, "erfassen": 5, "stundenlohn": 7, "ziel": 5, "planer": 12, "abschluss": 5, "buchungen-karte": 7};
-const STANDARD = () => ({farbe: '#f07d1a', hero: 'dunkel', grund: 'auto', dichte: 'normal', ecken: 'normal', reihe: Object.keys(KARTEN), weg: [], breite: {...KARTEN}});
+const GRUND = {'weiss': '#ffffff', 'hellgrau': '#eceded', 'grau': '#c9cbcd', 'dunkelgrau': '#4a4d50', 'anthrazit': '#26282b', 'schwarz': '#0c0c0d', 'sand': '#efe6d8', 'salbei': '#dbe5da', 'himmel': '#dbe7f3', 'nacht': '#14203a'};
+const WAHL = {hero: ['dunkel', 'grau', 'farbe', 'verlauf', 'hell'], karten: ['rahmen', 'schatten', 'flach'], ausgaben: ['neutral', 'grau', 'rot', 'blau'], schrift: ['system', 'ubuntu', 'serif', 'mono'], groesse: ['klein', 'normal', 'gross'], dichte: ['kompakt', 'normal', 'luftig'], ecken: ['eckig', 'normal', 'rund']};
+const KLASSE = {hero: 'h-', karten: 'k-', ausgaben: 'a-', schrift: 's-', dichte: 'd-', ecken: 'e-'};
+const DESIGN = {farbe: '#f07d1a', grund: 'auto', hero: 'dunkel', karten: 'rahmen', ausgaben: 'neutral', schrift: 'system', groesse: 'normal', dichte: 'normal', ecken: 'normal'};
+const THEMEN = {collab: {farbe: '#f07d1a', grund: 'weiss', hero: 'dunkel', schrift: 'ubuntu'}, ruhig: {farbe: '#5f7486', grund: 'hellgrau', hero: 'grau', karten: 'schatten', ausgaben: 'grau'}, dunkel: {farbe: '#f07d1a', grund: 'anthrazit', hero: 'farbe', karten: 'flach'}, natur: {farbe: '#2f9e6b', grund: 'salbei', hero: 'verlauf', karten: 'flach', ausgaben: 'grau', ecken: 'rund'}, nacht: {farbe: '#5aa2f5', grund: 'nacht', hero: 'verlauf', ecken: 'rund'}, heiss: {farbe: '#e2521d', grund: 'heiss', hero: 'dunkel', karten: 'schatten', ecken: 'rund'}};
+const HEX = /^#[0-9a-f]{6}$/i;
+const helligkeit = (hex) => { const n = parseInt(hex.slice(1), 16), l = (c) => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }; return .2126 * l(n >> 16) + .7152 * l(n >> 8 & 255) + .0722 * l(n & 255); };
+const STANDARD = () => ({...DESIGN, reihe: Object.keys(KARTEN), weg: [], breite: {...KARTEN}});
 const VORLAGEN = {alles: Object.keys(KARTEN), ueberblick: ['kontostand', 'verlauf-karte', 'kpis', 'monate-karte', 'bereiche-karte'], buchhaltung: ['kontostand', 'verlauf-karte', 'offen-karte', 'erfassen', 'abschluss', 'buchungen-karte'], planung: ['kontostand', 'verlauf-karte', 'stundenlohn', 'ziel', 'planer']};
 let A = STANDARD(), offenSp = 0, uhr = 0;
 const alleEl = (s, f) => document.querySelectorAll(s).forEach(f);
 const pruefe = (r) => { const s = STANDARD(), ids = Object.keys(KARTEN), aus = (v, l, d) => l.includes(v) ? v : d;
   const reihe = [...new Set((Array.isArray(r.reihe) ? r.reihe : []).filter((k) => ids.includes(k)))];
-  return {farbe: /^#[0-9a-f]{6}$/i.test(r.farbe) ? r.farbe : s.farbe, hero: aus(r.hero, ['dunkel', 'farbe', 'hell'], s.hero), grund: aus(r.grund, ['auto', 'weiss', 'heiss'], s.grund), dichte: aus(r.dichte, ['kompakt', 'normal', 'luftig'], s.dichte), ecken: aus(r.ecken, ['eckig', 'normal', 'rund'], s.ecken),
+  return {farbe: HEX.test(r.farbe) ? r.farbe : s.farbe, grund: r.grund === 'auto' || r.grund === 'heiss' || GRUND[r.grund] || HEX.test(r.grund) ? r.grund : s.grund, ...Object.fromEntries(Object.entries(WAHL).map(([k, l]) => [k, aus(r[k], l, s[k])])),
     reihe: [...reihe, ...ids.filter((k) => !reihe.includes(k))], weg: (Array.isArray(r.weg) ? r.weg : []).filter((k) => ids.includes(k)), breite: Object.fromEntries(ids.map((k) => [k, [4, 5, 6, 7, 8, 12].includes(Number((r.breite || {})[k])) ? Number(r.breite[k]) : s.breite[k]]))}; };
 function zeigAnsicht() {
-  const n = parseInt(A.farbe.slice(1), 16), lin = (c) => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }, hell = .2126 * lin(n >> 16) + .7152 * lin(n >> 8 & 255) + .0722 * lin(n & 255);
-  alleEl('.fx', (e) => { e.style.setProperty('--o', A.farbe); e.style.setProperty('--ot', hell > .19 ? '#161412' : '#ffffff');
-    ['auto', 'weiss', 'heiss'].forEach((v) => e.classList.toggle('g-' + v, A.grund === v)); ['dunkel', 'farbe', 'hell'].forEach((v) => e.classList.toggle('h-' + v, A.hero === v)); ['kompakt', 'normal', 'luftig'].forEach((v) => e.classList.toggle('d-' + v, A.dichte === v)); ['eckig', 'normal', 'rund'].forEach((v) => e.classList.toggle('e-' + v, A.ecken === v)); });
+  const ton = A.grund === 'heiss' ? '#ffb03c' : GRUND[A.grund] || (HEX.test(A.grund) ? A.grund : null), hell = ton && helligkeit(ton) > .19;
+  alleEl('.fx', (e) => {
+    e.style.setProperty('--o', A.farbe); e.style.setProperty('--ot', helligkeit(A.farbe) > .19 ? '#161412' : '#ffffff');
+    e.style.setProperty('--grund', A.grund === 'heiss' ? 'linear-gradient(150deg,#ffc857 0%,#ff9a3c 45%,#ff6a3d 100%)' : ton || 'transparent');
+    e.classList.toggle('t-hell', !!ton && hell); e.classList.toggle('t-dunkel', !!ton && !hell);
+    Object.entries(KLASSE).forEach(([k, p]) => WAHL[k].forEach((v) => e.classList.toggle(p + v, A[k] === v)));
+  });
+  document.body.style.backgroundColor = ton || ''; document.documentElement.style.fontSize = {klein: '90%', normal: '', gross: '115%'}[A.groesse];
+  alleEl('[data-grund]', (b) => b.setAttribute('aria-pressed', String(b.dataset.grund === A.grund))); alleEl('#an-grund', (i) => { if (ton) i.value = ton; });
   A.reihe.forEach((k, i) => {
     alleEl('#' + k, (e) => { e.style.order = i; e.style.setProperty('--w', A.breite[k]); e.hidden = A.weg.includes(k); });
     alleEl(`[data-k="${k}"]`, (z) => { z.style.order = i; z.querySelectorAll('[data-sicht]').forEach((c) => { c.checked = !A.weg.includes(k); }); z.querySelectorAll('[data-breite]').forEach((s) => { s.value = String(A.breite[k]); }); z.querySelectorAll('[data-hoch]').forEach((b) => { b.disabled = i === 0; }); z.querySelectorAll('[data-runter]').forEach((b) => { b.disabled = i === A.reihe.length - 1; }); });
@@ -205,6 +218,9 @@ alleEl('#an-auf', (b) => b.addEventListener('click', () => { const auf = b.getAt
 alleEl('#an-zu', (b) => b.addEventListener('click', () => { zeig('ansicht', false); alleEl('#an-auf', (e) => { e.setAttribute('aria-expanded', 'false'); e.focus(); }); }));
 alleEl('[data-farbe]', (b) => b.addEventListener('click', () => aendere({farbe: b.dataset.farbe})));
 alleEl('#an-farbe', (i) => i.addEventListener('input', () => aendere({farbe: i.value})));
+alleEl('[data-grund]', (b) => b.addEventListener('click', () => aendere({grund: b.dataset.grund})));
+alleEl('#an-grund', (i) => i.addEventListener('input', () => aendere({grund: i.value})));
+alleEl('[data-thema]', (b) => b.addEventListener('click', () => aendere({...DESIGN, ...THEMEN[b.dataset.thema]})));
 alleEl('[data-an]', (s) => s.addEventListener('change', () => aendere({[s.dataset.an]: s.value})));
 alleEl('[data-vorlage]', (b) => b.addEventListener('click', () => aendere({weg: Object.keys(KARTEN).filter((k) => !VORLAGEN[b.dataset.vorlage].includes(k))})));
 alleEl('#an-reset', (b) => b.addEventListener('click', () => aendere(STANDARD())));
@@ -275,7 +291,7 @@ dash.draw('ziel', (el) => {
   const g = dash.data('zielvergleich'); el.replaceChildren(); if (g.status !== 'ok') return;
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   g.data.forEach((r) => { const w = mk('div', 'fx-m'), p = mk('p'), bar = mk('div', 'fx-bar'), b = mk('b'), a = r.ziel > 0 ? r.ist / r.ziel * 100 : 0;
-    b.style.width = Math.max(0, Math.min(100, a)) + '%'; if (r.posten === 'Kosten') b.style.backgroundColor = a > 100 ? 'var(--color-bad)' : 'var(--color-fg)';
+    b.style.width = Math.max(0, Math.min(100, a)) + '%'; if (r.posten === 'Kosten') b.style.backgroundColor = a > 100 ? 'var(--color-bad)' : 'var(--aus)';
     p.append(mk('span', '', r.posten), mk('b', '', `${chf(r.ist)} von ${chf(r.ziel)}`)); bar.append(b); w.append(p, bar, mk('p', 'fx-s', r.ziel > 0 ? `${Math.round(a)} % erreicht` : '')); el.append(w); });
 });
 
@@ -324,7 +340,7 @@ dash.draw('monate', (el) => {
   const st = Math.ceil(rows.length / Math.max(1, Math.floor((W - l) / 52)));
   rows.forEach((d, i) => {
     bar(d, 0, d.einnahmen, 'var(--o)'); bar(d, d.einnahmen, d.einnahmen + Math.max(0, d.privat), 'var(--cds-chart-muted)');
-    bar(d, 0, -d.ausgaben, 'var(--color-fg)'); bar(d, -d.ausgaben, -d.ausgaben + Math.min(0, d.privat), 'var(--cds-chart-muted)');
+    bar(d, 0, -d.ausgaben, 'var(--aus)'); bar(d, -d.ausgaben, -d.ausgaben + Math.min(0, d.privat), 'var(--cds-chart-muted)');
     if (i % st === 0) svg.append('text').attr('x', x(d.monat) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(mon(d.monat));
     svg.append('rect').attr('x', x(d.monat)).attr('width', x.bandwidth()).attr('y', 0).attr('height', H - 24).style('fill', 'transparent').on('pointerenter pointerdown', () => show(x(d.monat) + x.bandwidth() / 2, y(hoch(d)), [mon(d.monat), `Einnahmen ${chf(d.einnahmen)}`, `Ausgaben ${chf(d.ausgaben)}`, `Privat ${chf(d.privat)}`])).on('pointerleave', hide);
   });
@@ -347,7 +363,7 @@ dash.draw('kategorien', (el) => {
   svg.attr('aria-label', rows.map((d) => `${d.kategorie} ${chf(d.betrag)}`).join('; '));
   rows.forEach((d, i) => { const y0 = i * 42;
     svg.append('text').attr('y', y0 + 14).attr('class', 'st').text(d.kategorie); svg.append('text').attr('x', W).attr('y', y0 + 14).attr('text-anchor', 'end').text(chf(d.betrag));
-    svg.append('rect').attr('y', y0 + 21).attr('width', Math.max(2, x(d.betrag))).attr('height', 10).attr('rx', 3).style('fill', 'var(--color-fg)').on('pointerenter pointerdown', () => show(x(d.betrag) / 2, y0 + 21, [`CHF ${chf(d.betrag)}`, `${Math.round(d.betrag / tot * 100)} % der Ausgaben`])).on('pointerleave', hide); });
+    svg.append('rect').attr('y', y0 + 21).attr('width', Math.max(2, x(d.betrag))).attr('height', 10).attr('rx', 3).style('fill', 'var(--aus)').on('pointerenter pointerdown', () => show(x(d.betrag) / 2, y0 + 21, [`CHF ${chf(d.betrag)}`, `${Math.round(d.betrag / tot * 100)} % der Ausgaben`])).on('pointerleave', hide); });
 });
 
 }
